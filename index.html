@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Celeste</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #222;
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+            color: white;
+        }
+
+        .circle {
+            width: 100px;
+            height: 100px;
+            background-color: red;
+            border-radius: 50%;
+            position: absolute;
+            z-index: 2;
+            cursor: pointer;
+            transition: transform 5s ease-out, opacity 1s ease-out;
+            font-size: 2em;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hidden {
+            transform: translateY(200vh); 
+            opacity: 0;
+        }
+
+        .photo {
+            max-width: 90vw;
+            max-height: 90vh;
+            border-radius: 24px;
+            box-shadow: 0 10px 50px rgba(0, 0, 0, 0.7);
+            position: absolute;
+            z-index: 1;
+            opacity: 0;
+            transition: opacity 2s ease-in;
+        }
+
+        /* Sobre la parte vacía de abajo de la foto */
+        .message {
+            position: absolute;
+            z-index: 3;
+            top: 64vh;
+            width: min(78vw, 36vh);
+            text-align: center;
+            font-family: Georgia, serif;
+            font-size: min(6vw, 2.9vh);
+            line-height: 1.4;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+            pointer-events: none;
+        }
+
+        .message p {
+            margin: 0 0 0.8em;
+            opacity: 0;
+            transition: opacity 2s ease-in;
+        }
+
+        .message .punchline {
+            font-style: italic;
+            font-size: 1.25em;
+        }
+
+        .message p.visible {
+            opacity: 1;
+        }
+
+        .visible {
+            opacity: 1;
+        }
+        @keyframes shake-eyes {
+            0%, 100% { transform: translate(0, 0); }
+            25% { transform: translate(-2px, 2px); }
+            50% { transform: translate(2px, -2px); }
+            75% { transform: translate(-2px, -2px); }
+        }
+
+        .eyes {
+            display: inline-block;
+            animation: shake-eyes 0.5s infinite; 
+        }
+  
+        @keyframes left-to-right {
+    0% {
+        transform: translateX(-100vw) rotate(0deg);
+    }
+    100% {
+        transform: translateX(100vw) rotate(360deg);
+    }
+}
+
+@keyframes right-to-left {
+    0% {
+        transform: translateX(100vw) rotate(0deg);
+    }
+    100% {
+        transform: translateX(-100vw) rotate(360deg);
+    }
+}
+
+.emoji-fly {
+    position: absolute;
+    top: 50%;
+    font-size: 2rem;
+    animation-duration: 10s; 
+    animation-iteration-count: infinite;
+    opacity: 1;
+    animation-timing-function: linear;
+}
+
+.left-to-right {
+    animation-name: left-to-right;
+}
+
+.right-to-left {
+    animation-name: right-to-left;
+}
+
+    </style>
+</head>
+<body>
+
+    <img id="photo" class="photo" src="el_dia.jpg" alt="Si te acordás, me avisas cuando llegas?">
+    <div class="message">
+        <p id="message">Fue uno de los mejores momentos de mi vida</p>
+        <p id="punchline" class="punchline">y lo sigue siendo...</p>
+    </div>
+    <div id="circle" class="circle">🎁 <span class="eyes">👀</span></div>
+    <div id="emoji-container"></div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const circle = document.getElementById("circle");
+            const photo = document.getElementById("photo");
+            const message = document.getElementById("message");
+            const punchline = document.getElementById("punchline");
+            const song = new Audio("brian_adams.mp3");
+
+            // Añadir el evento de clic al círculo
+            circle.addEventListener("click", () => {
+                song.play();
+
+                circle.classList.add("hidden");
+
+                setTimeout(() => {
+                    photo.classList.add("visible");
+                }, 500);
+
+                setTimeout(() => {
+                    message.classList.add("visible");
+                }, 10000);
+
+                setTimeout(() => {
+                    punchline.classList.add("visible");
+                }, 14000);
+            });
+        });
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const circle = document.getElementById("circle");
+            const emojiContainer = document.getElementById("emoji-container");
+
+            circle.addEventListener("click", () => {
+                for (let i = 0; i < 4; i++) {
+                    const emoji = document.createElement("div");
+                    emoji.textContent = "❤️"; 
+                    emoji.classList.add("emoji-fly");
+
+                    if (i % 2 === 0) {
+                        emoji.classList.add("left-to-right");
+                    } else {
+                        emoji.classList.add("right-to-left");
+                    }
+
+                    emoji.style.top = `${Math.random() * 100}vh`;
+
+                    emojiContainer.appendChild(emoji);
+                }
+            });
+        });
+
+
+    </script>
+</body>
+</html>
