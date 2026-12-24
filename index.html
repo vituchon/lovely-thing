@@ -90,6 +90,13 @@
             text-shadow: none;
         }
 
+        .message .finale {
+            margin: 0;
+            font-size: 2em;
+            font-style: italic;
+            line-height: 1.2;
+        }
+
         .message p.visible {
             opacity: 1;
         }
@@ -154,6 +161,7 @@
         <p id="message">Fue uno de los mejores momentos de mi vida</p>
         <p id="punchline" class="punchline">y lo sigue siendo...</p>
         <p id="reply" class="reply">Llegué ❤️</p>
+        <p id="finale" class="finale">Te amo</p>
     </div>
     <div id="circle" class="circle">🎁 <span class="eyes">👀</span></div>
     <div id="emoji-container"></div>
@@ -188,6 +196,7 @@
                 showAfter(document.getElementById("message"), 10000);
                 showAfter(document.getElementById("punchline"), 14000);
                 showAfter(document.getElementById("reply"), 18000);
+                showAfter(document.getElementById("finale"), 23000);
             }, { once: true });
         });
     </script>
