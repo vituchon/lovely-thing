@@ -5,13 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Para Celeste</title>
     <style>
+        /* dvh descuenta la barra del navegador en el celular */
+        :root { --vh: 1vh; }
+        @supports (height: 1dvh) {
+            :root { --vh: 1dvh; }
+        }
+
         body {
             margin: 0;
-            height: 100vh;
+            height: calc(100 * var(--vh));
             display: flex;
             justify-content: center;
             align-items: center;
-            background-color: #222;
+            background: radial-gradient(circle at 50% 35%, #b5525c, #6b2440 60%, #35122a);
             overflow: hidden;
             font-family: Arial, sans-serif;
             color: white;
@@ -39,7 +45,7 @@
 
         .photo {
             max-width: 90vw;
-            max-height: 90vh;
+            max-height: calc(90 * var(--vh));
             border-radius: 24px;
             box-shadow: 0 10px 50px rgba(0, 0, 0, 0.7);
             position: absolute;
@@ -52,18 +58,18 @@
         .message {
             position: absolute;
             z-index: 3;
-            top: 64vh;
-            width: min(78vw, 36vh);
+            top: calc(62.5 * var(--vh));
+            width: min(78vw, calc(36 * var(--vh)));
             text-align: center;
             font-family: Georgia, serif;
-            font-size: min(6vw, 2.9vh);
+            font-size: min(5.4vw, calc(2.6 * var(--vh)));
             line-height: 1.4;
             text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
             pointer-events: none;
         }
 
         .message p {
-            margin: 0 0 0.8em;
+            margin: 0 0 0.6em;
             opacity: 0;
             transition: opacity 2s ease-in;
         }
@@ -71,6 +77,17 @@
         .message .punchline {
             font-style: italic;
             font-size: 1.25em;
+        }
+
+        .message .reply {
+            width: fit-content;
+            margin-left: auto;
+            padding: 0.3em 0.8em;
+            border-radius: 0.9em 0.2em 0.9em 0.9em;
+            background-color: #d9fdd3;
+            color: #111b21;
+            font-family: Arial, sans-serif;
+            text-shadow: none;
         }
 
         .message p.visible {
@@ -136,62 +153,43 @@
     <div class="message">
         <p id="message">Fue uno de los mejores momentos de mi vida</p>
         <p id="punchline" class="punchline">y lo sigue siendo...</p>
+        <p id="reply" class="reply">Llegué ❤️</p>
     </div>
     <div id="circle" class="circle">🎁 <span class="eyes">👀</span></div>
     <div id="emoji-container"></div>
 
     <script>
+        function showAfter(element, milliseconds) {
+            setTimeout(() => {
+                element.classList.add("visible");
+            }, milliseconds);
+        }
+
+        function launchHearts(container) {
+            for (let i = 0; i < 4; i++) {
+                const heart = document.createElement("div");
+                heart.textContent = "❤️";
+                heart.classList.add("emoji-fly", i % 2 === 0 ? "left-to-right" : "right-to-left");
+                heart.style.top = `${Math.random() * 100}vh`;
+                container.appendChild(heart);
+            }
+        }
+
         document.addEventListener("DOMContentLoaded", () => {
             const circle = document.getElementById("circle");
-            const photo = document.getElementById("photo");
-            const message = document.getElementById("message");
-            const punchline = document.getElementById("punchline");
             const song = new Audio("brian_adams.mp3");
 
-            // Añadir el evento de clic al círculo
             circle.addEventListener("click", () => {
                 song.play();
-
                 circle.classList.add("hidden");
+                launchHearts(document.getElementById("emoji-container"));
 
-                setTimeout(() => {
-                    photo.classList.add("visible");
-                }, 500);
-
-                setTimeout(() => {
-                    message.classList.add("visible");
-                }, 10000);
-
-                setTimeout(() => {
-                    punchline.classList.add("visible");
-                }, 14000);
-            });
+                showAfter(document.getElementById("photo"), 500);
+                showAfter(document.getElementById("message"), 10000);
+                showAfter(document.getElementById("punchline"), 14000);
+                showAfter(document.getElementById("reply"), 18000);
+            }, { once: true });
         });
-
-        document.addEventListener("DOMContentLoaded", () => {
-            const circle = document.getElementById("circle");
-            const emojiContainer = document.getElementById("emoji-container");
-
-            circle.addEventListener("click", () => {
-                for (let i = 0; i < 4; i++) {
-                    const emoji = document.createElement("div");
-                    emoji.textContent = "❤️"; 
-                    emoji.classList.add("emoji-fly");
-
-                    if (i % 2 === 0) {
-                        emoji.classList.add("left-to-right");
-                    } else {
-                        emoji.classList.add("right-to-left");
-                    }
-
-                    emoji.style.top = `${Math.random() * 100}vh`;
-
-                    emojiContainer.appendChild(emoji);
-                }
-            });
-        });
-
-
     </script>
 </body>
 </html>
